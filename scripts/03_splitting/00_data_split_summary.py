@@ -1,3 +1,14 @@
+"""
+Data split summary.
+
+This script summarizes the generated train/validation/test split files for
+the metals and polymers datasets.
+
+The split files are expected under the local `03_Data/00_Splits/` directory.
+Generated summaries are written to local result folders that are excluded
+from the public repository unless explicitly selected for release.
+"""
+
 from pathlib import Path
 import json
 import pandas as pd

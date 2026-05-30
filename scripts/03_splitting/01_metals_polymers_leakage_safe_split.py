@@ -1,3 +1,14 @@
+"""
+Leakage-safe train/validation/test split generation.
+
+This script creates fixed train, validation, and test splits for the metals
+and polymers datasets using a fixed random seed.
+
+The split files are written under the local `03_Data/00_Splits/` directory.
+These split files are excluded from the public repository but are required
+for reproducing the reported experiments.
+"""
+
 from pathlib import Path
 import json
 from datetime import datetime
