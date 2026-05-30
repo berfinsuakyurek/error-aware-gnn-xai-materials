@@ -1,3 +1,14 @@
+"""
+Metals GIN model training pipeline.
+
+This script trains a Graph Isomorphism Network (GIN) model on the metals
+graph dataset for predicting `formation_energy_per_atom`.
+
+The workflow uses the fixed train/validation/test split and locally generated
+PyTorch Geometric graph files. Model checkpoints and generated artifacts are
+written to local output directories and are excluded from the public repository.
+"""
+
 from pathlib import Path
 import json
 import random

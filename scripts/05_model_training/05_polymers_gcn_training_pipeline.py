@@ -1,3 +1,14 @@
+"""
+Polymers GCN model training pipeline.
+
+This script trains a Graph Convolutional Network (GCN) model on the polymer
+graph dataset for predicting synthetic accessibility score.
+
+The workflow uses the fixed train/validation/test split and locally generated
+PyTorch Geometric graph files. Model checkpoints and generated artifacts are
+written to local output directories and are excluded from the public repository.
+"""
+
 from pathlib import Path
 import json
 import random
