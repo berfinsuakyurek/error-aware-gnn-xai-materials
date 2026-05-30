@@ -1,3 +1,16 @@
+"""
+PI1M polymer data cleaning.
+
+This script cleans the raw PI1M polymer dataset for the target property
+`SA Score`.
+
+The raw input file is expected under the local `03_Data/Polymers_PI1M_Raw/`
+directory, and the cleaned output is written to `03_Data/Polymers_PI1M_Clean/`.
+
+Raw and cleaned data files are excluded from the public repository through
+`.gitignore`.
+"""
+
 from pathlib import Path
 import json
 from datetime import datetime
