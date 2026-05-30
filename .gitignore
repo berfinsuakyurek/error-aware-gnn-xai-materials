@@ -1,0 +1,129 @@
+# ============================================================
+# Python cache and environment files
+# ============================================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# ============================================================
+# Jupyter Notebook checkpoints
+# ============================================================
+.ipynb_checkpoints/
+
+# ============================================================
+# Environment variables and local configuration
+# ============================================================
+.env
+.env.*
+!.env.example
+
+paths.yaml
+local_config.yaml
+config.yaml
+credentials.json
+secrets.json
+
+# ============================================================
+# Materials Project / API credentials
+# ============================================================
+*api_key*
+*API_KEY*
+*token*
+*secret*
+
+# ============================================================
+# Raw and intermediate data
+# Do not upload raw Materials Project or PI1M/Kaggle data
+# ============================================================
+data/
+03_Data/
+raw/
+intermediate/
+
+*_raw.csv
+*_raw.parquet
+*_raw.json
+*.h5
+*.hdf5
+
+# ============================================================
+# Graph datasets and PyTorch Geometric processed objects
+# ============================================================
+*.pt
+*.pth
+*.pkl
+*.pickle
+
+processed/
+PyGGraph_CIF/
+PyGGraph_SMILES/
+graph_cache/
+graph_data/
+
+# ============================================================
+# Model checkpoints and training artifacts
+# ============================================================
+checkpoints/
+models/
+05_Models/
+*.ckpt
+*.pt
+*.pth
+*.onnx
+
+wandb/
+mlruns/
+runs/
+lightning_logs/
+
+# ============================================================
+# Large output folders
+# Keep final small paper-ready tables/figures manually if needed
+# ============================================================
+outputs/
+artifacts/
+logs/
+tmp/
+temp/
+
+# ============================================================
+# OS and editor files
+# ============================================================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ============================================================
+# LaTeX / paper build artifacts
+# ============================================================
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# ============================================================
+# Keep repository documentation and final results
+# ============================================================
+!README.md
+!requirements.txt
+!CITATION.cff
+!LICENSE
+!docs/
+!configs/
+!notebooks/
+!src/
+!results/
