@@ -12,8 +12,8 @@ TEST_CHUNK_SIZE = 100
 import os
 from dotenv import load_dotenv
 
-# Notebook location: 04_Notebooks_Clean/01_Data_Ingestion/
-# .env location: project root
+# Script/notebook location: scripts/01_data_ingestion/ or notebooks/01_data_ingestion/
+# .env location: repository root
 load_dotenv(dotenv_path="../../.env")
 
 API_KEY = os.getenv("MP_API_KEY")
