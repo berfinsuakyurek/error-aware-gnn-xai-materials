@@ -1,3 +1,14 @@
+"""
+Materials Project dataset download.
+
+This script downloads the metals dataset from the Materials Project API
+for the target property `formation_energy_per_atom`.
+
+The Materials Project API key is read from a local `.env` file using
+the environment variable `MP_API_KEY`. The `.env` file is excluded from
+the public repository.
+"""
+
 QUERY_FIELDS = [
     "material_id",
     "formation_energy_per_atom",
