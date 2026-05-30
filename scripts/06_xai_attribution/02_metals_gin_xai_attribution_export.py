@@ -1,3 +1,13 @@
+"""
+Metals GIN XAI attribution export.
+
+This script applies GNNExplainer to the trained metals GIN model and exports
+edge-level attribution information for downstream explanation analysis.
+
+Generated attribution files are written to local result directories and are
+excluded from the public repository unless explicitly selected for release.
+"""
+
 from pathlib import Path
 import json
 import random

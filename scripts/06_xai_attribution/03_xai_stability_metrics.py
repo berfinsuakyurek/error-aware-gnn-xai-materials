@@ -1,3 +1,14 @@
+"""
+XAI stability metrics computation.
+
+This script computes explanation-level summary metrics from exported
+GNNExplainer attributions, including entropy, top-k attribution mass fraction,
+and related stability summaries used in the paper.
+
+Generated metric tables are written to local result directories and should be
+checked against the submitted manuscript before public release.
+"""
+
 from pathlib import Path
 import json
 import math
