@@ -22,7 +22,7 @@ def find_project_root(start: Path) -> Path:
         if (p / "06_Results").exists() and (p / "05_Models").exists() and (p / "03_Data").exists():
             return p
         p = p.parent
-    raise FileNotFoundError(f"Project root bulunamadı. CWD={start}")
+    raise FileNotFoundError(f"Project root not found. CWD={start}")
 
 PROJECT_ROOT = find_project_root(CWD)
 RES = PROJECT_ROOT / "06_Results"
