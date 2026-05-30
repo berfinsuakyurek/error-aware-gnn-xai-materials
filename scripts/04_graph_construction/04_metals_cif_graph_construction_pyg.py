@@ -1,3 +1,17 @@
+"""
+Metals CIF graph construction for PyTorch Geometric.
+
+This script constructs graph representations for metals using crystal
+structure information associated with the Materials Project dataset.
+
+The workflow uses Materials Project identifiers, CIF/structure information,
+and pymatgen-based neighbor analysis to prepare graph data for downstream
+GIN and GCN model training.
+
+Generated graph files are written to local data directories under `03_Data/`
+and are excluded from the public repository through `.gitignore`.
+"""
+
 import os
 import json
 import math
