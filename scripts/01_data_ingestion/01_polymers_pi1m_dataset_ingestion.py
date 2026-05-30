@@ -1,3 +1,14 @@
+"""
+PI1M polymer dataset ingestion.
+
+This script ingests the local PI1M CSV file and prepares the raw polymer
+dataset for downstream cleaning.
+
+The raw PI1M file is not included in this public repository. Users should
+obtain the dataset from its original source and place it under the local
+data directory configured for this project.
+"""
+
 from pathlib import Path
 import json
 from datetime import datetime
