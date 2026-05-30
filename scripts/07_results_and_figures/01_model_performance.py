@@ -1,4 +1,13 @@
-# %%
+"""
+Model performance result generation.
+
+This script summarizes model performance results for the metals and polymers
+experiments, including GIN and GCN models.
+
+Generated tables and figures are written to local result directories and
+should be checked against the submitted manuscript before public release.
+"""
+
 from pathlib import Path
 import json
 import pandas as pd

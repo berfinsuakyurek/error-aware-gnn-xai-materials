@@ -1,4 +1,13 @@
-# %%
+"""
+Final paper figure and table export.
+
+This script prepares the final collection of paper-ready figures and tables
+used for the journal manuscript.
+
+Generated artifacts are written to local result directories and should be
+verified against the submitted manuscript before public release.
+"""
+
 from pathlib import Path
 import json
 import math

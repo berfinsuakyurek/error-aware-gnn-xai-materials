@@ -1,4 +1,13 @@
-# %%
+"""
+Final comparison table generation.
+
+This script generates the final comparison table used to summarize predictive
+performance and explanation-related metrics across domains and models.
+
+The output is written to local result directories and should remain consistent
+with the submitted journal manuscript.
+"""
+
 from pathlib import Path
 import pandas as pd
 

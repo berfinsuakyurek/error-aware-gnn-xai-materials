@@ -1,4 +1,13 @@
-# %%
+"""
+XAI case study figure generation.
+
+This script generates case-study visualizations for selected graph-level
+explanations from the metals and polymers experiments.
+
+Generated figures are written to local result directories and should be
+checked against the submitted manuscript before public release.
+"""
+
 from pathlib import Path
 import json
 import pandas as pd

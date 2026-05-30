@@ -1,4 +1,13 @@
-# %%
+"""
+XAI results summary generation.
+
+This script summarizes explanation metrics derived from GNNExplainer
+attributions, including entropy and top-k attribution mass fraction.
+
+Generated figures and tables are written to local result directories and
+should be checked against the submitted manuscript before public release.
+"""
+
 from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
