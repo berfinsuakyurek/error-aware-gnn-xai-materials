@@ -1,136 +1,107 @@
-# Data Access
+# Data access and provenance
 
-This repository does not redistribute raw Materials Project or PI1M data files. The repository provides the code and workflow required to reproduce the data processing, graph construction, model training, explainability analysis, and final result generation used in the journal paper:
+Raw Materials Project, PI1M, and PolyMetriX files are not redistributed by this
+repository. Users must obtain them from their respective providers and comply with
+the applicable access and licensing terms.
 
-**Error-Aware Cross-Domain Evaluation of Graph Neural Network Explanations for Materials Property Prediction**
+## Materials Project snapshot
 
-## 1. Metals Dataset: Materials Project
-
-The metals dataset is derived from the Materials Project using the official Materials Project API.
-
-Target property:
-
-```text
-formation_energy_per_atom
-```
-
-Users who want to reproduce the metals data collection step must:
-
-1. Create or log in to a Materials Project account.
-2. Obtain a personal Materials Project API key from the user dashboard.
-3. Create a local `.env` file in the repository root.
-4. Add the API key to the `.env` file:
-
-```bash
-MP_API_KEY=your_own_materials_project_api_key
-```
-
-Do not commit the `.env` file to GitHub.
-
-The public repository only includes:
+The archived study snapshot was collected through the official Materials Project API
+with:
 
 ```text
-configs/environment.example
+deprecated=False
+fields=[material_id, formation_energy_per_atom, formula_pretty]
 ```
 
-with the placeholder:
+The local download metadata records:
 
-```bash
-MP_API_KEY=your_materials_project_api_key_here
-```
+- retrieval timestamp: `2026-03-07T23:25:21.987380Z`;
+- records: 154,879; and
+- target: `formation_energy_per_atom`.
 
-The Materials Project download workflow is implemented in:
+The archived raw parquet SHA-256 was:
 
 ```text
-notebooks/01_data_ingestion/01_metals_mp_dataset_download.ipynb
+fd687a565b0f7f92bd4f5a080dc96f9d66829b3edf876b49edcab40932f54f85
 ```
 
-## 2. Polymers Dataset: PI1M
+The original metadata did not preserve a Materials Project database-release ID or
+the historical `mp-api` package version. A new API query may therefore return a
+different snapshot and must not be presented as an exact reconstruction of the
+archived study data.
 
-The polymers dataset is based on PI1M, a large-scale polymer informatics benchmark dataset.
+To make a new authorized query, copy `configs/environment.example` to `.env`, add
+your own `MP_API_KEY`, and keep that file private.
 
-Target property:
+## PI1M snapshot and SAS target
+
+The archived source file was named `PI1M_v2.csv` and contained 995,799 rows with
+two columns:
 
 ```text
-synthetic accessibility score
+SMILES
+SA Score
 ```
 
-The raw PI1M file is not redistributed in this repository. Users should obtain PI1M from its original public source and place it in their local data directory according to their local path configuration.
+The study used the existing `SA Score` field directly. It did not calculate a new SAS
+target during ingestion or cleaning. The target is a computed synthetic-accessibility
+score and must not be described as an experimentally measured polymer property.
 
-The PI1M ingestion workflow is implemented in:
+The archived source CSV SHA-256 was:
 
 ```text
-notebooks/01_data_ingestion/01_polymers_pi1m_dataset_ingestion.ipynb
+8b8d3ce5720d43a3c241385083aa34acfb8bf009b314cd4dc588f2d00ce9e77e
 ```
 
-## 3. Local Path Configuration
+The historical metadata identifies the source as `PI1M_v2` but does not preserve a
+provider release identifier or original download URL. Exact reproduction therefore
+requires an authorized copy matching the recorded hash.
 
-This repository provides an example path configuration file:
+## PolyMetriX Tg sensitivity data
+
+The exploratory Tg analysis used a locally archived curated PolyMetriX table. Four
+red-reliability records were excluded, leaving 7,363 samples. The source table is not
+redistributed here. The final split was polymer-class-disjoint but not scaffold-
+disjoint; 456 of 730 test graphs shared a scaffold with the training set.
+
+## Local path variables
+
+The final reproducibility notebooks use environment variables rather than personal
+absolute paths:
 
 ```text
-configs/paths.example.yaml
+JCAMD_DATA_ROOT   authorized source data and historical artifacts
+JCAMD_WORK_ROOT   grouped-v2 working artifacts and generated outputs
 ```
 
-To reproduce the workflow locally:
+`JCAMD_WORK_ROOT` defaults to `<repository>/work`. Both the default work directory
+and local configuration files are excluded from Git.
 
-1. Copy the example file:
+`configs/paths.example.yaml` documents a more detailed optional directory layout for
+legacy ingestion and graph-construction scripts. Not every historical script reads
+that YAML file directly; scripts with legacy fixed relative paths must be reviewed
+before execution.
 
-```bash
-cp configs/paths.example.yaml configs/paths.yaml
-```
+## Files intentionally excluded
 
-2. Edit `configs/paths.yaml` according to your local machine.
+- API credentials and `.env`;
+- raw and cleaned datasets;
+- exact split tables containing full sample membership;
+- PyTorch Geometric graph shards and edge-feature sidecars;
+- model checkpoints;
+- prediction-level exports;
+- full attribution masks;
+- large intermediate bootstrap and perturbation tables.
 
-3. Do not commit `configs/paths.yaml` to GitHub.
+Compact manuscript result summaries and cryptographic integrity records are provided
+under `reproducibility/expected_results/` and `reproducibility/manifests/`.
 
-The real `paths.yaml` file is ignored by `.gitignore` because it may contain user-specific local paths.
+## Reproducibility boundary
 
-## 4. Data Files Not Included in the Repository
-
-The following files and directories are intentionally excluded from GitHub:
-
-```text
-.env
-configs/paths.yaml
-03_Data/
-data/
-raw/
-intermediate/
-*.pt
-*.pth
-*.pkl
-*.pickle
-05_Models/
-checkpoints/
-models/
-```
-
-These files may contain credentials, raw datasets, intermediate graph objects, model checkpoints, or large generated artifacts.
-
-## 5. Reproducibility Workflow
-
-After obtaining the required data access and configuring local paths, the workflow should be executed in the following order:
-
-```text
-1. notebooks/01_data_ingestion/
-2. notebooks/02_data_cleaning/
-3. notebooks/03_splitting/
-4. notebooks/04_graph_construction/
-5. notebooks/05_model_training/
-6. notebooks/06_xai_attribution/
-7. notebooks/07_results_and_figures/
-```
-
-This order follows the journal paper workflow:
-
-```text
-data ingestion → data cleaning → leakage-safe split → graph construction → GNN training → GNNExplainer attribution export → XAI stability metrics → final paper figures and tables
-```
-
-## 6. Important Notes
-
-* Raw datasets are not included in the repository.
-* Materials Project API credentials must remain private.
-* Local absolute paths should not be committed.
-* Final paper-ready tables and figures may be included under `results/` after manuscript consistency checking.
-* Any reproduced result should be compared against the values reported in the journal manuscript.
+The public repository supports code inspection, protocol inspection, environment
+reconstruction, and verification of compact reported summaries. Exact end-to-end
+numerical reproduction additionally requires authorized copies of the archived source
+data and excluded large artifacts or rerunning the documented training and XAI
+workflow. The repository must not be described as independently reproducing every
+reported number without those inputs.

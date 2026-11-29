@@ -1,0 +1,12 @@
+domain,similarity_range,n_graphs
+metals,"[.50,.75)",5
+metals,"[.75,.90)",398
+metals,"[.90,.95)",1616
+metals,"[.95,1)",13461
+metals,"[0,.50)",5
+polymers,1.00,10318
+polymers,"[.50,.75)",4581
+polymers,"[.75,.90)",33193
+polymers,"[.90,.95)",19492
+polymers,"[.95,1)",31242
+polymers,"[0,.50)",34

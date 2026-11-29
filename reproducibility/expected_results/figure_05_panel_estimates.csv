@@ -1,0 +1,21 @@
+analysis,domain,model,metric,n_graphs,mean,ci95_low,ci95_high,panel_metric,fraction
+model_mean,metals,GIN,normalized_entropy,240,0.9737615473583324,0.9704206084556156,0.9767632914751296,Normalized entropy,
+model_mean,metals,GCN,normalized_entropy,240,0.9745386858401668,0.971071449857096,0.9780198506136076,Normalized entropy,
+model_mean,polymers,GIN,normalized_entropy,240,0.9872558376799362,0.9868977915370056,0.9876116944947448,Normalized entropy,
+model_mean,polymers,GCN,normalized_entropy,240,0.980912319166419,0.9803890080116754,0.9814418622614696,Normalized entropy,
+model_mean,metals,GIN,top10_mass,240,0.1782547153510256,0.1723209206061489,0.1849228473342427,Top-10% mass,
+model_mean,metals,GCN,top10_mass,240,0.1758061781331637,0.1701445810462263,0.1827191977831905,Top-10% mass,
+model_mean,polymers,GIN,top10_mass,240,0.1624398073889847,0.1611653253587236,0.1637578769128787,Top-10% mass,
+model_mean,polymers,GCN,top10_mass,240,0.1942554412709861,0.1920544475853218,0.1964034261159198,Top-10% mass,
+model_mean,metals,GIN,explainer_spearman_mean,240,0.2801974091003636,0.2556997943332476,0.3040759003848965,Explainer-seed Spearman,
+model_mean,metals,GCN,explainer_spearman_mean,240,0.2657383558029058,0.2426986490947945,0.2905680557826356,Explainer-seed Spearman,
+model_mean,polymers,GIN,explainer_spearman_mean,240,0.5598656080925594,0.5486227071754584,0.5712711468632709,Explainer-seed Spearman,
+model_mean,polymers,GCN,explainer_spearman_mean,240,0.5501095342274565,0.5334935968360416,0.5656772728224173,Explainer-seed Spearman,
+model_mean,metals,GIN,model_spearman_mean,240,0.6116821968685225,0.5857682826684062,0.6370474570644808,Model-seed Spearman,
+model_mean,metals,GCN,model_spearman_mean,240,0.6361166127132727,0.6128091275445138,0.6602353167928167,Model-seed Spearman,
+model_mean,polymers,GIN,model_spearman_mean,240,0.3101157744998545,0.2947096145479055,0.3256342117010007,Model-seed Spearman,
+model_mean,polymers,GCN,model_spearman_mean,240,0.8048390378975643,0.7930120645350742,0.8169272256726448,Model-seed Spearman,
+model_mean,metals,GIN,fidelity_advantage,240,0.0118250763631874,0.0085022140582333,0.0152986309604883,10% deletion fidelity advantage,0.1
+model_mean,metals,GCN,fidelity_advantage,240,0.0023787938734447,-0.0008285951709323,0.0055966590940176,10% deletion fidelity advantage,0.1
+model_mean,polymers,GIN,fidelity_advantage,240,0.277511447502507,0.2392997805652795,0.3162413535628606,10% deletion fidelity advantage,0.1
+model_mean,polymers,GCN,fidelity_advantage,240,-0.1490140371521314,-0.1702719376363136,-0.128354443843166,10% deletion fidelity advantage,0.1

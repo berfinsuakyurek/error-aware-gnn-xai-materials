@@ -1,370 +1,160 @@
-# Error-Aware Cross-Domain Evaluation of GNN Explanations for Materials Property Prediction
+# Error-Aware Cross-Domain Evaluation of Graph Neural Network Explanations for Materials Property Prediction
 
-This repository contains the reproducibility materials for the journal paper:
+This repository contains the code and compact verification materials for the JCAMD
+major revision. The study evaluates predictive performance and explanation behaviour
+for crystalline-material formation-energy prediction and polymer
+synthetic-accessibility prediction using GIN and GCN models.
 
-**Error-Aware Cross-Domain Evaluation of Graph Neural Network Explanations for Materials Property Prediction**
+## Scientific scope
 
-The study evaluates graph neural network prediction and explanation behaviour across two materials domains:
+The final workflow includes:
 
-- crystalline metals from the Materials Project
-- polymers from PI1M
+- predefined-group-disjoint (`grouped-v2`) train/validation/test assignment;
+- node-only and edge-aware GIN/GCN configurations;
+- five independently trained predictive seeds (11, 22, 33, 44, and 55);
+- a fixed diagnostic XAI cohort of 240 test graphs per domain;
+- three model seeds and three GNNExplainer seeds for the primary XAI analysis;
+- attribution concentration, explainer-seed stability, model-seed stability, and
+  reciprocal-edge deletion fidelity with matched random controls;
+- graph bootstrap, joint seed/group bootstrap, permutation testing, and BH-FDR;
+- Integrated Gradients sensitivity analyses;
+- representation-and-architecture sensitivity analyses;
+- structural-similarity, perturbation-topology, historical leakage-control, and
+  random-split versus grouped-v2 sensitivity analyses; and
+- an exploratory PolyMetriX glass-transition-temperature analysis.
 
-The repository is prepared to support transparent peer review, reproducibility inspection, and future reuse of the code workflow.
+Grouped-v2 guarantees disjointness only under the predefined composition,
+scaffold, and topology grouping rules. It does not establish complete structural
+independence. Node-only versus edge-aware comparisons change graph information,
+message passing, and model capacity together and are therefore not controlled
+edge-feature ablations. Cross-domain differences are task- and
+configuration-specific rather than isolated causal effects of material class.
 
----
-
-## Repository Scope
-
-This repository provides code and documentation for:
-
-- data ingestion
-- data cleaning
-- leakage-safe train/validation/test splitting
-- graph construction
-- GIN and GCN model training
-- GNNExplainer attribution export
-- explanation stability metric computation
-- final result tables and paper figures
-
-The repository does **not** include private credentials, raw datasets, generated graph files, trained model checkpoints, or large intermediate artifacts.
-
----
-
-## Research Overview
-
-The workflow compares metals and polymers under a controlled graph-learning setting.
-
-### Domains
-
-| Domain | Source | Input representation | Prediction target |
-|---|---|---|---|
-| Metals | Materials Project | crystal/CIF-derived graphs | `formation_energy_per_atom` |
-| Polymers | PI1M | SMILES-derived molecular graphs | synthetic accessibility score |
-
-### Models
-
-The repository includes both:
-
-- Graph Isomorphism Network (GIN)
-- Graph Convolutional Network (GCN)
-
-### Explainability
-
-Post-hoc explanation is performed using GNNExplainer. The exported edge-level attributions are used to compute explanation-focused metrics such as:
-
-- attribution entropy
-- top-k attribution mass fraction
-- error-aware attribution summaries
-- stability-related comparison metrics
-
----
-
-## Repository Structure
+## Repository layout
 
 ```text
-error-aware-gnn-xai-materials/
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── LICENSE
-├── CITATION.cff
-├── configs/
-│   ├── environment.example
-│   └── paths.example.yaml
-├── docs/
-│   ├── data_access.md
-│   ├── reproducibility.md
-│   └── repository_structure.md
-├── notebooks/
-│   ├── 01_data_ingestion/
-│   ├── 02_data_cleaning/
-│   ├── 03_splitting/
-│   ├── 04_graph_construction/
-│   ├── 05_model_training/
-│   ├── 06_xai_attribution/
-│   └── 07_results_and_figures/
-├── scripts/
-│   ├── 01_data_ingestion/
-│   ├── 02_data_cleaning/
-│   ├── 03_splitting/
-│   ├── 04_graph_construction/
-│   ├── 05_model_training/
-│   ├── 06_xai_attribution/
-│   └── 07_results_and_figures/
-├── results/
-│   ├── model_performance/
-│   ├── xai_metrics/
-│   ├── spearman_analysis/
-│   └── paper_figures_tables/
-└── src/
-    ├── data/
-    ├── graphs/
-    ├── models/
-    ├── explainability/
-    └── utils/
+configs/                 Example local configuration
+docs/                    Data-access and reproducibility documentation
+notebooks/               Historical early workflow retained for provenance
+scripts/                 Historical early script workflow retained for provenance
+reproducibility/         Final major-revision workflow
+  notebooks/             Clean publication copies grouped by analysis stage
+  scripts/               A5 analyses, final figures, and manifest verification
+  manifests/             Integrity records for compact published outputs
+  expected_results/      Small frozen result tables used in the manuscript
+results/                 Lightweight public result placeholders
 ```
 
----
+The historical top-level `notebooks/` and `scripts/` directories do not by
+themselves reproduce the final major-revision protocol. Use `reproducibility/` for
+the final workflow and consult its execution guide.
 
-## Scripts and Notebooks
+## Data and target provenance
 
-The repository contains both notebooks and Python script versions of the workflow.
+### Crystalline materials
 
-### Recommended for GitHub inspection
+Materials Project records were retrieved through the official API using
+`deprecated=False` and the fields `material_id`, `formation_energy_per_atom`, and
+`formula_pretty`. The archived local snapshot contained 154,879 records. The exact
+database release and historical `mp-api` version were not retained in the original
+download metadata, so the archived snapshot—not a new API query—is authoritative
+for exact reproduction.
 
-Use the files under:
+### PI1M polymers
 
-```text
-scripts/
-```
+The archived `PI1M_v2.csv` contained 995,799 rows with `SMILES` and `SA Score`
+columns. The synthetic-accessibility score was taken directly from that source
+column and was not recalculated in this study. SAS is a computed accessibility score,
+not an experimentally measured polymer property.
 
-The Python scripts are intended for browser-based code inspection and reviewer readability.
+Raw datasets are not redistributed. See `docs/data_access.md` for access conditions,
+snapshot hashes, and limitations.
 
-### Retained for local interactive execution
+## Environment
 
-The original notebook workflow is retained under:
-
-```text
-notebooks/
-```
-
-If GitHub fails to render `.ipynb` notebook previews, reviewers should use the corresponding `.py` files under `scripts/` for browser-based inspection. The notebook files are retained for local interactive execution.
-
----
-
-## Workflow Order
-
-The intended workflow order is:
-
-```text
-01_data_ingestion
-→ 02_data_cleaning
-→ 03_splitting
-→ 04_graph_construction
-→ 05_model_training
-→ 06_xai_attribution
-→ 07_results_and_figures
-```
-
-The same high-level workflow is used for both materials domains, with domain-specific processing steps for crystalline metals and polymers.
-
----
-
-## Data Access
-
-Raw datasets are not included in this repository.
-
-### Materials Project
-
-Materials Project data access requires a local API key.
-
-Create a local `.env` file in the repository root:
-
-```text
-MP_API_KEY=your_materials_project_api_key_here
-```
-
-The `.env` file is excluded from GitHub and must not be committed.
-
-A template is provided at:
-
-```text
-configs/environment.example
-```
-
-### PI1M
-
-The PI1M raw file is not redistributed in this repository. Users should obtain the dataset from its original source and place it in the local data directory expected by the scripts.
-
-Further notes are provided in:
-
-```text
-docs/data_access.md
-```
-
----
-
-## Local Data and Output Directories
-
-The workflow expects local data and output folders such as:
-
-```text
-03_Data/
-05_Models/
-06_Results/
-```
-
-These folders are intentionally excluded from the public repository because they may contain:
-
-- raw data
-- cleaned data
-- graph shards
-- model checkpoints
-- attribution files
-- generated result tables
-- generated figures
-
-Only lightweight placeholder files or selected reproducibility materials should be committed.
-
----
-
-## Environment Setup
-
-Create and activate a Python environment, then install dependencies:
+The verified revision environment used Python 3.11.11. Install the pinned packages:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-For RDKit, installation through conda-forge may be more reliable:
+or create the supplied environment:
 
 ```bash
-conda install -c conda-forge rdkit
+conda env create -f reproducibility/environment.yml
+conda activate jcamd-revision
 ```
 
-Depending on the machine and operating system, PyTorch and PyTorch Geometric may require installation commands specific to the available hardware and Python version.
+Hardware-specific PyTorch/PyG installation requirements may require following the
+official package instructions before installing the remaining dependencies.
 
----
+## Local configuration
 
-## Reproducibility Notes
-
-The code uses fixed seeds where applicable. The workflow is designed around leakage-safe train/validation/test splits and consistent processing across domains.
-
-Important reproducibility assumptions:
-
-- raw data must be obtained locally
-- private credentials must be configured locally
-- generated data, models, and result artifacts are not committed by default
-- scripts should be executed in the documented workflow order
-- final generated results should be checked against the submitted manuscript before public release
-
-Additional details are provided in:
-
-```text
-docs/reproducibility.md
-```
-
----
-
-## Main Script Groups
-
-### 1. Data ingestion
-
-```text
-scripts/01_data_ingestion/
-```
-
-Downloads or ingests the raw metals and polymer datasets.
-
-### 2. Data cleaning
-
-```text
-scripts/02_data_cleaning/
-```
-
-Cleans the raw datasets and prepares target-specific clean data files.
-
-### 3. Splitting
-
-```text
-scripts/03_splitting/
-```
-
-Creates fixed train/validation/test splits and summarizes split files.
-
-### 4. Graph construction
-
-```text
-scripts/04_graph_construction/
-```
-
-Constructs graph representations for metals and polymers.
-
-### 5. Model training
-
-```text
-scripts/05_model_training/
-```
-
-Trains GIN and GCN models for both domains.
-
-### 6. XAI attribution
-
-```text
-scripts/06_xai_attribution/
-```
-
-Exports GNNExplainer edge-level attributions and computes explanation metrics.
-
-### 7. Results and figures
-
-```text
-scripts/07_results_and_figures/
-```
-
-Generates model performance summaries, XAI result summaries, case-study figures, comparison tables, and paper-ready outputs.
-
----
-
-## Public Repository Safety
-
-This repository is prepared so that the following files are not committed:
-
-- `.env`
-- API keys
-- raw datasets
-- cleaned datasets
-- graph files
-- model checkpoints
-- large intermediate artifacts
-- generated private result files
-
-Before making the repository public, run:
+Copy the environment example and edit only the local copy:
 
 ```bash
-git status
-git ls-files | grep -E "(\.env|\.pt|\.pth|\.pkl|\.parquet|\.csv|\.jsonl|\.h5|\.zip)$"
-grep -R "OneDrive\|Desktop\|Users/berfin\|MP_API_KEY=" . --exclude-dir=.git --exclude=.env
+cp configs/environment.example .env
 ```
 
-If `.env`, private paths, raw data, checkpoints, or large artifacts appear in tracked files, the repository should not be made public until they are removed.
+The reproducibility notebooks use:
 
----
+- `JCAMD_DATA_ROOT`: authorized local source-data and historical-artifact root;
+- `JCAMD_WORK_ROOT`: optional grouped-v2 working root, defaulting to `work/` in the
+  repository; and
+- `MP_API_KEY`: needed only for a new Materials Project API query, not for analysis
+  of an authorized archived snapshot.
 
-## License
+Never commit `.env`, raw data, graph shards, checkpoints, prediction-level exports,
+or full attribution masks.
 
-This repository is released under the MIT License.
+## Running the workflow
 
-See:
+Do not select **Run All** across the entire repository. Some notebooks train models
+or run long XAI and perturbation jobs. Follow:
 
 ```text
-LICENSE
+reproducibility/README.md
 ```
 
----
+It classifies every notebook as summary analysis, artifact construction, model
+training, or long XAI execution. Five-seed predictive results and three-model-seed
+primary XAI results must remain distinct.
 
-## Citation
+## Compact expected results
 
-If you use this repository, please cite the accompanying journal paper and this repository.
+Small tables underlying the manuscript are available in
+`reproducibility/expected_results/`. Verify them without changing any artifact:
 
-Repository citation metadata is provided in:
-
-```text
-CITATION.cff
+```bash
+python reproducibility/scripts/verify_manifest.py \
+  reproducibility/manifests/expected_results_sha256.csv --root .
 ```
 
----
+These files do not replace the unavailable raw datasets, graph shards, model
+checkpoints, or full attribution exports. They support numerical and provenance
+inspection of the reported summaries.
 
-## Notes for Reviewers
+## Interpretation limits
 
-This repository is prepared to support transparent peer review and reproducibility. The workflow is notebook-based, but Python script versions are provided for easier GitHub inspection.
+Attribution concentration, stability, and deletion fidelity are distinct diagnostics.
+None independently establishes physical, chemical, or causal explanation
+correctness. Residual similarity remains after predefined-group separation, and
+equal-budget graph perturbations can cause unequal topological disruption.
 
-The repository intentionally excludes private credentials, raw data files, generated graph files, large intermediate artifacts, and model checkpoints.
+## Public-release policy
 
-If GitHub fails to render notebook previews, please inspect the corresponding Python scripts under:
+The repository excludes:
 
-```text
-scripts/
-```
+- credentials and local configuration;
+- Materials Project and PI1M raw/processed data;
+- grouped graph shards and feature sidecars;
+- model checkpoints and prediction-level exports;
+- full XAI mask collections;
+- local revision archives and manuscript source backups.
 
-The notebooks are retained for local interactive execution, while the scripts provide a readable version of the full workflow.
+The compact published result tables contain no credentials or user-specific paths.
+
+## License and citation
+
+Code is released under the MIT License. Citation metadata is provided in
+`CITATION.cff`. No article DOI should be added until an authoritative DOI exists.

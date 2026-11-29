@@ -97,6 +97,15 @@ tmp/
 temp/
 
 # ============================================================
+# Local major-revision audit workspace
+# Contains local artifact identifiers, hashes, and diagnostic reports.
+# Keep this directory on the workstation; do not upload to GitHub.
+# ============================================================
+local_revision/
+/work/
+*.zip
+
+# ============================================================
 # OS and editor files
 # ============================================================
 .DS_Store
