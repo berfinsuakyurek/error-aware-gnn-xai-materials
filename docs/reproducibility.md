@@ -1,252 +1,175 @@
-# Reproducibility Guide
+# Reproducibility guide
 
-This document describes the recommended workflow for reproducing the experiments and outputs associated with the journal paper:
+This guide describes the final major-revision workflow. Historical top-level
+notebooks and scripts are retained for provenance but do not by themselves represent
+the final protocol.
 
-**Error-Aware Cross-Domain Evaluation of Graph Neural Network Explanations for Materials Property Prediction**
+## 1. Install the verified environment
 
-The repository is organized to support academic transparency, journal peer review, and reproducible execution of the main workflow.
+The inspected revision environment used Python 3.11.11. Either install the pinned
+requirements:
 
-## 1. Repository Scope
-
-This repository provides the code required to reproduce the following stages:
-
-```text
-1. Materials Project data download
-2. PI1M data ingestion
-3. Data cleaning
-4. Leakage-safe train/validation/test splitting
-5. Graph construction for metals and polymers
-6. GIN and GCN model training
-7. GNNExplainer attribution export
-8. XAI stability metric computation
-9. Final result table and figure generation
+```bash
+python -m pip install -r requirements.txt
 ```
 
-The repository does not redistribute raw datasets, private API credentials, local configuration files, large intermediate graph objects, or model checkpoint files.
+or create the supplied environment:
 
-## 2. Expected Workflow Order
-
-Run the notebooks in the following order:
-
-```text
-notebooks/01_data_ingestion/
-notebooks/02_data_cleaning/
-notebooks/03_splitting/
-notebooks/04_graph_construction/
-notebooks/05_model_training/
-notebooks/06_xai_attribution/
-notebooks/07_results_and_figures/
+```bash
+conda env create -f reproducibility/environment.yml
+conda activate jcamd-revision
 ```
 
-The conceptual workflow is:
+PyTorch and PyTorch Geometric installation can be hardware-specific. Confirm the
+official installation instructions for the target CPU/GPU platform if the pinned
+wheel cannot be installed directly.
 
-```text
-data ingestion
-→ data cleaning
-→ leakage-safe split
-→ graph construction
-→ model training
-→ GNNExplainer attribution export
-→ XAI stability metric computation
-→ final paper figures and tables
-```
+## 2. Configure local roots
 
-## 3. Notebook Execution Order
-
-### 3.1 Data Ingestion
-
-```text
-notebooks/01_data_ingestion/01_metals_mp_dataset_download.ipynb
-notebooks/01_data_ingestion/01_polymers_pi1m_dataset_ingestion.ipynb
-```
-
-Purpose:
-
-* Download or ingest raw data.
-* Prepare the initial metals and polymers datasets for later cleaning.
-* Keep raw data local and outside the public GitHub repository.
-
-### 3.2 Data Cleaning
-
-```text
-notebooks/02_data_cleaning/02_metals_mp_clean_formation_energy.ipynb
-notebooks/02_data_cleaning/02_polymers_pi1m_clean_sa_score.ipynb
-```
-
-Purpose:
-
-* Clean the metals dataset for `formation_energy_per_atom`.
-* Clean the polymers dataset for synthetic accessibility score.
-* Export cleaned intermediate files locally.
-
-### 3.3 Leakage-Safe Splitting
-
-```text
-notebooks/03_splitting/01_metals_polymers_leakage_safe_split.ipynb
-notebooks/03_splitting/00_data_split_summary.ipynb
-```
-
-Purpose:
-
-* Create leakage-safe train/validation/test splits.
-* Summarize the generated splits.
-* Ensure downstream training and evaluation use fixed split files.
-
-### 3.4 Graph Construction
-
-```text
-notebooks/04_graph_construction/04_metals_cif_graph_construction_pyg.ipynb
-notebooks/04_graph_construction/04_polymers_smiles_graph_construction_pyg.ipynb
-```
-
-Purpose:
-
-* Convert metals structures into PyTorch Geometric graph objects.
-* Convert polymer SMILES representations into PyTorch Geometric graph objects.
-* Store generated graph objects locally.
-
-### 3.5 Model Training
-
-```text
-notebooks/05_model_training/05_metals_gin_training_pipeline.ipynb
-notebooks/05_model_training/05_metals_gcn_training_pipeline.ipynb
-notebooks/05_model_training/05_polymers_gin_training_pipeline.ipynb
-notebooks/05_model_training/05_polymers_gcn_training_pipeline.ipynb
-```
-
-Purpose:
-
-* Train GIN and GCN models for metals and polymers.
-* Evaluate predictive performance using MAE.
-* Save model outputs and training artifacts locally.
-
-### 3.6 XAI Attribution Export
-
-```text
-notebooks/06_xai_attribution/01_polymers_gin_xai_attribution_export.ipynb
-notebooks/06_xai_attribution/02_metals_gin_xai_attribution_export.ipynb
-notebooks/06_xai_attribution/04_polymers_gcn_xai_attribution_export.ipynb
-notebooks/06_xai_attribution/05_metals_gcn_xai_attribution_export.ipynb
-notebooks/06_xai_attribution/03_xai_stability_metrics.ipynb
-```
-
-Purpose:
-
-* Generate GNNExplainer-based attribution outputs.
-* Compute attribution concentration and stability metrics.
-* Evaluate entropy, top-k attribution mass fraction, and Spearman correlation.
-
-### 3.7 Final Results and Figures
-
-```text
-notebooks/07_results_and_figures/01_model_performance.ipynb
-notebooks/07_results_and_figures/02_final_comparison_table.ipynb
-notebooks/07_results_and_figures/03_xai_results_summary.ipynb
-notebooks/07_results_and_figures/04_xai_case_studies.ipynb
-notebooks/07_results_and_figures/05_final_paper_figures_tables.ipynb
-```
-
-Purpose:
-
-* Generate final paper-ready model performance summaries.
-* Generate final comparison tables.
-* Summarize XAI results.
-* Prepare final figures and tables used in the manuscript.
-
-## 4. Local Configuration
-
-Before running the notebooks, create local configuration files from the provided examples.
-
-### 4.1 Environment Variables
-
-Copy:
+Copy the environment template:
 
 ```bash
 cp configs/environment.example .env
 ```
 
-Then edit `.env` and add your own Materials Project API key:
+Set:
+
+```text
+JCAMD_DATA_ROOT=/authorized/local/data-and-artifact/root
+JCAMD_WORK_ROOT=/versioned/local/work/root
+```
+
+`JCAMD_WORK_ROOT` is optional and defaults to `<repository>/work`. `MP_API_KEY` is
+required only for a new Materials Project query. Do not commit `.env`.
+
+## 3. Understand the implemented order
+
+The historical workflow cleaned data and constructed graphs before final grouped-v2
+assignment. Leakage groups were then constructed and the existing graphs were
+deterministically reassigned while maintaining predefined group integrity. The
+workflow was therefore not strictly split-first. No globally fitted feature scaler or
+learned graph featurizer was identified for the primary tasks.
+
+Grouped-v2 uses domain-specific criteria:
+
+- crystals: transitive components based on shared reduced formula or atom-labelled
+  topology fingerprints;
+- polymers: canonical Bemis–Murcko scaffold where available and anonymous topology
+  fingerprints otherwise.
+
+These rules prevent overlap of the defined groups; they do not eliminate all residual
+structural or chemical similarity.
+
+## 4. Final notebook workflow
+
+Use `reproducibility/notebooks/`, not the historical top-level notebooks. Detailed
+execution classes are in `reproducibility/README.md`.
+
+Recommended dependency order:
+
+```text
+01_grouped_splitting
+→ 02_training
+→ 03_primary_xai
+→ 04_integrated_gradients
+→ 05_representation_sensitivity
+→ 06_leakage_and_topology
+→ 07_polymetrix_tg
+→ 08_random_vs_grouped
+→ compact summaries and final figures
+```
+
+Do not run the whole directory at once. Training and long XAI notebooks require
+manual execution after preflight validation.
+
+## 5. Model and seed protocol
+
+The primary predictive workflow uses node-only and edge-aware GIN/GCN models for
+two domains and five seeds (11, 22, 33, 44, 55), for 40 trained configurations.
+Training is capped at 20 epochs with validation-RMSE checkpoint selection and early
+stopping after at least five epochs, patience four, and minimum improvement
+`1e-4`. Batch sizes are 128 for crystals and 256 for polymers.
+
+Primary GNNExplainer analyses use model seeds 11, 22, and 33 and explainer seeds
+11, 22, and 33 on 240 diagnostic graphs per domain. Five-seed predictive and
+three-model-seed XAI evidence must not be pooled or described as the same sampling
+design.
+
+The recorded hyperparameters were fixed configurations. No preserved evidence of a
+systematic grid, random, Optuna, or validation-based hyperparameter search was found;
+do not claim that the configuration was optimized.
+
+## 6. Explanation analyses
+
+The final workflow evaluates:
+
+- GNNExplainer concentration per individual mask before graph/model averaging in
+  the primary Figure 5 analysis;
+- explainer-seed and model-seed stability separately;
+- reciprocal-edge deletion at 5%, 10%, and 20% with ten equal-budget random
+  controls;
+- 20 prespecified error–XAI Spearman tests with graph bootstrap, permutation tests,
+  and BH-FDR;
+- node-only IG50 and edge-aware IG32 representation sensitivity; and
+- node-only PolyMetriX Tg IG32 with an implicit zero baseline in the inspected
+  PyG/Captum implementation.
+
+Section 4.6.1 uses a distinct GNNExplainer aggregation: three signed explainer masks
+are averaged element-wise within each trained model before concentration metrics are
+calculated. This must not be confused with the primary Figure 5 procedure.
+
+Concentration, stability, and deletion fidelity do not establish physical or chemical
+correctness.
+
+## 7. Compact result verification
+
+Verify the published small result tables without rerunning experiments:
 
 ```bash
-MP_API_KEY=your_own_materials_project_api_key
+python reproducibility/scripts/verify_manifest.py \
+  reproducibility/manifests/expected_results_sha256.csv --root .
 ```
 
-Do not commit `.env` to GitHub.
+The expected result directory includes the authoritative A2.2 joint seed/group
+intervals. Conditional-group and joint seed/group intervals are different uncertainty
+procedures and must remain labelled separately.
 
-### 4.2 Local Paths
+## 8. Manual execution gates
 
-Copy:
+Before any training or XAI run:
 
-```bash
-cp configs/paths.example.yaml configs/paths.yaml
-```
+1. confirm the source-data snapshot and hashes;
+2. confirm grouped-v2 membership and graph ordering;
+3. confirm the output directory is new or explicitly resumable;
+4. confirm existing frozen evidence cannot be overwritten;
+5. run notebook preflight cells;
+6. enable any explicit manual training/evaluation gate only after all checks pass.
 
-Then edit `configs/paths.yaml` according to your local machine.
+Do not change a seed, split, model definition, cohort, baseline, integration-step
+count, deletion rule, or bootstrap procedure merely to match an expected result.
 
-Do not commit `configs/paths.yaml` to GitHub.
+## 9. Release checks
 
-## 5. Files Intentionally Excluded from GitHub
+Before committing or publishing:
 
-The following files are intentionally excluded from the public repository:
+- verify no `.env`, credential, API key, or personal path is tracked;
+- verify no raw data, graph shard, checkpoint, full prediction file, or mask archive
+  is included;
+- verify all public notebooks have cleared outputs and execution counts;
+- verify `local_revision/`, `work/`, and ZIP archives are ignored;
+- verify all compact result hashes;
+- verify the README matches the manuscript terminology;
+- record the final Git commit and create a versioned submission release.
 
-```text
-.env
-configs/paths.yaml
-03_Data/
-data/
-raw/
-intermediate/
-*.pt
-*.pth
-*.pkl
-*.pickle
-05_Models/
-checkpoints/
-models/
-```
+## 10. Known limits
 
-These files may contain private credentials, raw data, large intermediate graph files, local path information, or model checkpoints.
-
-## 6. Result Verification
-
-After reproducing the workflow, generated outputs should be compared against the values reported in the journal manuscript.
-
-The most important outputs to verify are:
-
-```text
-1. MAE values for Metals-GIN, Metals-GCN, Polymers-GIN, and Polymers-GCN
-2. Entropy values for attribution distributions
-3. Top-k attribution mass fraction values
-4. Spearman correlation results
-5. Final paper comparison tables
-6. Final paper figures
-```
-
-No values should be manually changed to match the manuscript. If reproduced outputs differ, the random seed, data version, split files, package versions, and local preprocessing outputs should be checked.
-
-## 7. Reproducibility Notes
-
-* Use the fixed train/validation/test split files generated by the splitting notebook.
-* Do not create new splits when reproducing the reported experiments.
-* Do not modify the model architectures when reproducing the reported experiments.
-* Do not change the target properties.
-* Do not mix outputs generated from different runs.
-* Keep all local raw and intermediate data outside the public repository.
-* Ensure that final result files are consistent with the submitted manuscript before public release.
-
-## 8. Public Release Recommendation
-
-Before making the repository public, check that:
-
-```text
-[ ] No API keys are committed.
-[ ] No `.env` file is committed.
-[ ] No `configs/paths.yaml` file is committed.
-[ ] No raw Materials Project data is committed.
-[ ] No raw PI1M data is committed.
-[ ] No large PyTorch Geometric graph files are committed.
-[ ] No model checkpoints are committed unless intentionally released.
-[ ] Notebook outputs are cleaned or reviewed.
-[ ] Final figures and tables match the manuscript.
-[ ] README instructions are consistent with this reproducibility guide.
-```
+- Exact source-provider release IDs were not preserved for the archived PI1M and
+  Materials Project snapshots.
+- Large artifacts and checkpoints are not public.
+- Some historical scripts use fixed relative paths and are retained only for
+  provenance.
+- Three training runs reached the 20-epoch cap without independently verified
+  convergence.
+- PolyMetriX Tg splits retain documented scaffold overlap.
+- Random-split versus grouped-v2 comparisons measure protocol sensitivity and do not
+  isolate a causal leakage effect.

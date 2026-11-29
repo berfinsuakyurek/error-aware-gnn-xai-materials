@@ -1,0 +1,25 @@
+# Optional detailed path map for legacy ingestion/graph scripts.
+# Final reproducibility notebooks use JCAMD_DATA_ROOT and JCAMD_WORK_ROOT.
+# Copy to paths.yaml only when a legacy script explicitly reads it.
+
+project_root: "/path/to/error-aware-gnn-xai-materials"
+work_root: "/path/to/versioned/work"
+
+data:
+  metals_raw: "/path/to/local/materials_project/raw"
+  metals_clean: "/path/to/local/materials_project/clean"
+  metals_graphs: "/path/to/local/materials_project/pyg_graphs"
+
+  polymers_raw: "/path/to/local/pi1m/raw"
+  polymers_clean: "/path/to/local/pi1m/clean"
+  polymers_graphs: "/path/to/local/pi1m/pyg_graphs"
+
+splits:
+  split_dir: "/path/to/local/splits"
+
+models:
+  checkpoint_dir: "/path/to/local/model_checkpoints"
+
+results:
+  compact_expected_results: "reproducibility/expected_results"
+  generated_results: "/path/to/versioned/work/generated_results"

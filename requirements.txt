@@ -1,0 +1,25 @@
+# Verified revision environment (Python 3.11.11)
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.8.0
+matplotlib==3.10.8
+networkx==3.6.1
+pyarrow==22.0.0
+
+# Graph learning and attribution
+torch==2.7.1
+torch-geometric==2.7.0
+captum==0.8.0
+
+# Materials and polymer processing
+rdkit==2025.9.6
+pymatgen==2025.10.7
+mp-api==0.45.15
+
+# Notebook/runtime utilities
+ipython==9.9.0
+ipykernel==7.1.0
+python-dotenv==1.2.1
+tqdm==4.67.1
+pyyaml==6.0.3

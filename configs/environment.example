@@ -1,0 +1,11 @@
+# Copy this file to .env and edit the local copy only.
+# Never commit .env or real credentials.
+
+# Required by the final reproducibility notebooks.
+JCAMD_DATA_ROOT=/authorized/local/data-and-artifact/root
+
+# Optional. Defaults to <repository>/work when omitted.
+JCAMD_WORK_ROOT=/versioned/local/work/root
+
+# Required only for a new Materials Project API query.
+MP_API_KEY=your_materials_project_api_key_here

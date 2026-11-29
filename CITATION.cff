@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+title: "Error-Aware Cross-Domain Evaluation of Graph Neural Network Explanations for Materials Property Prediction"
+message: "If you use this repository, please cite the accompanying journal paper and this repository."
+type: software
+
+authors:
+  - family-names: "Akyürek"
+    given-names: "Berfin Su"
+  - family-names: "Faiz"
+    given-names: "Shan"
+  - family-names: "Khan"
+    given-names: "Talha Ali"
+  - family-names: "Ali"
+    given-names: "Raja Hashim"
+
+repository-code: "https://github.com/berfinsuakyurek/error-aware-gnn-xai-materials"
+
+keywords:
+  - graph neural networks
+  - explainable artificial intelligence
+  - materials informatics
+  - GNNExplainer
+  - Materials Project
+  - PI1M
+  - polymers
+  - metals
+  - reproducibility
+
+license: MIT
+
+preferred-citation:
+  type: article
+  title: "Error-Aware Cross-Domain Evaluation of Graph Neural Network Explanations for Materials Property Prediction"
+  authors:
+    - family-names: "Akyürek"
+      given-names: "Berfin Su"
+    - family-names: "Faiz"
+      given-names: "Shan"
+    - family-names: "Khan"
+      given-names: "Talha Ali"
+    - family-names: "Ali"
+      given-names: "Raja Hashim"
+  journal: "Journal of Computer-Aided Molecular Design"
+  year: 2026
